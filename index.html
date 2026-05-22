@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIMI-rapport 2026 | EEAS Hotbild: Utländsk Informationsmanipulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a0e1a;
+  --deep: #060910;
+  --blue-mid: #0d2040;
+  --accent: #1a6ef5;
+  --accent2: #00d4ff;
+  --red: #e8253a;
+  --amber: #f5a623;
+  --green: #00c781;
+  --text: #dce6f5;
+  --text-dim: #9aaccb;
+  --text-bright: #f5f8ff;
+  --border: rgba(26,110,245,0.2);
+  --glass: rgba(13,32,64,0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(6,9,16,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.site-header .logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--accent2);
+  text-transform: uppercase;
+}
+.site-header nav {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.site-header nav a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.site-header nav a:hover { color: var(--accent2); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 8vw 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(26,110,245,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,212,255,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 60% 20%, rgba(232,37,58,0.06) 0%, transparent 60%);
+  animation: bgPulse 8s ease-in-out infinite alternate;
+}
+@keyframes bgPulse {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(26,110,245,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,110,245,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 900px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  border: 1px solid rgba(0,212,255,0.3);
+  padding: 0.4rem 1rem;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.6s ease forwards;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent2);
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--text-bright);
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s 0.1s ease both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  color: #a0b8d8;
+  max-width: 600px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+  animation: fadeInUp 0.8s 0.2s ease both;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 3rem;
+  animation: fadeInUp 0.8s 0.3s ease both;
+}
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+.hero-meta-item .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--text-bright);
+  line-height: 1;
+}
+.hero-meta-item .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 0.3rem;
+}
+.hero-meta-item .num.red { color: var(--red); }
+.hero-meta-item .num.amber { color: var(--amber); }
+.hero-meta-item .num.cyan { color: var(--accent2); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SCROLL INDICATOR */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  animation: fadeInUp 1s 1s both;
+}
+.scroll-arrow {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent2), transparent);
+  animation: scrollDown 2s infinite;
+}
+@keyframes scrollDown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* SECTIONS */
+section {
+  padding: 6rem 8vw;
+  position: relative;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  max-width: 80px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 1rem;
+}
+
+/* STATS BAND */
+.stats-band {
+  background: var(--blue-mid);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 4rem 8vw;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0;
+}
+
+.stat-block {
+  padding: 2rem;
+  border-right: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.stat-block:last-child { border-right: none; }
+.stat-block::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.stat-block:hover::before { transform: scaleX(1); }
+
+.stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 3rem;
+  font-weight: 500;
+  color: var(--text-bright);
+  line-height: 1;
+  display: block;
+}
+.stat-num.red { color: var(--red); }
+.stat-num.cyan { color: var(--accent2); }
+.stat-num.amber { color: var(--amber); }
+.stat-num.green { color: var(--green); }
+
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 0.5rem;
+  display: block;
+}
+.stat-desc {
+  font-size: 0.9rem;
+  color: #a8bcd8;
+  margin-top: 0.8rem;
+  font-weight: 300;
+}
+
+/* ATTRIBUTION VISUAL */
+.attribution-visual {
+  margin: 3rem 0;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.attr-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.attr-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.attr-bar-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  width: 140px;
+  flex-shrink: 0;
+  color: var(--text-bright);
+}
+
+.attr-bar-track {
+  flex: 1;
+  height: 28px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.attr-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  padding-left: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: white;
+  animation: growBar 1.5s cubic-bezier(0.22,1,0.36,1) forwards;
+  transform-origin: left;
+}
+.attr-bar-fill.russia { background: linear-gradient(90deg, #c0182a, #e8253a); }
+.attr-bar-fill.china { background: linear-gradient(90deg, #1a5ccc, #1a6ef5); }
+.attr-bar-fill.unattr { background: linear-gradient(90deg, #2a3a5a, #3a4f72); }
+
+@keyframes growBar {
+  from { width: 0 !important; }
+}
+
+/* CARD GRID */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5px;
+  margin-top: 3rem;
+  background: var(--border);
+}
+
+.card {
+  background: var(--navy);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.card:hover { background: var(--blue-mid); }
+
+.card-icon {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 0.8rem;
+}
+
+.card-body {
+  font-size: 0.95rem;
+  color: #b8cce0;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.card-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+.tag-russia { background: rgba(232,37,58,0.15); color: var(--red); border: 1px solid rgba(232,37,58,0.3); }
+.tag-china { background: rgba(26,110,245,0.15); color: var(--accent2); border: 1px solid rgba(26,110,245,0.3); }
+.tag-ai { background: rgba(245,166,35,0.15); color: var(--amber); border: 1px solid rgba(245,166,35,0.3); }
+.tag-hybrid { background: rgba(0,199,129,0.15); color: var(--green); border: 1px solid rgba(0,199,129,0.3); }
+
+/* INCIDENT TIMELINE */
+.incident-section {
+  background: var(--navy);
+  border-top: 1px solid var(--border);
+}
+
+.incident-list {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.incident-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  transition: background 0.2s;
+}
+.incident-item:hover { background: rgba(26,110,245,0.04); }
+
+.incident-item::before {
+  content: '';
+  position: absolute;
+  left: 179px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.incident-meta {
+  padding: 1.5rem 2rem 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.incident-country {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+}
+.incident-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text-dim);
+}
+
+.incident-content {
+  padding: 1.5rem 0 1.5rem 2rem;
+  position: relative;
+}
+.incident-content::before {
+  content: '';
+  position: absolute;
+  left: 2rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(26,110,245,0.6);
+  left: 0;
+}
+
+.incident-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 0.5rem;
+}
+.incident-desc {
+  font-size: 0.9rem;
+  color: #b8cce0;
+  font-weight: 300;
+}
+
+/* PHASE BOX */
+.phases-section { background: #07090f; }
+
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 3rem;
+}
+
+.phase-block {
+  background: var(--navy);
+  padding: 2.5rem;
+  position: relative;
+}
+
+.phase-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4rem;
+  font-weight: 300;
+  color: rgba(26,110,245,0.15);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.phase-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent2);
+  margin-bottom: 1rem;
+}
+
+.phase-desc {
+  font-size: 0.9rem;
+  color: #b8cce0;
+  font-weight: 300;
+}
+
+.phase-example {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(26,110,245,0.07);
+  border-left: 2px solid var(--accent);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text);
+}
+
+/* IMS TABLE */
+.ims-section { background: var(--navy); }
+
+.ims-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+.ims-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.ims-table td {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid rgba(26,110,245,0.08);
+  vertical-align: top;
+  color: var(--text);
+}
+
+.ims-table tr:hover td { background: rgba(26,110,245,0.04); }
+
+.ims-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-bright);
+}
+
+.ims-actor {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+.ims-actor.ru { background: rgba(232,37,58,0.15); color: var(--red); }
+.ims-actor.cn { background: rgba(26,110,245,0.15); color: var(--accent2); }
+
+.ims-activity-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ims-dots {
+  display: flex;
+  gap: 2px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.3;
+}
+.dot.active { opacity: 1; }
+
+/* DETERRENCE */
+.deterrence-section { background: #07090f; }
+
+.deterrence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 3rem;
+}
+
+.deterrence-block {
+  background: var(--navy);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.deterrence-block::after {
+  content: attr(data-icon);
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  font-size: 2rem;
+  opacity: 0.15;
+}
+
+.det-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.det-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  margin-bottom: 1rem;
+}
+
+.det-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.det-list li {
+  font-size: 0.9rem;
+  color: #b8cce0;
+  font-weight: 300;
+  padding-left: 1.2rem;
+  position: relative;
+}
+.det-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent2);
+  font-size: 0.8rem;
+}
+
+/* TARGETS MAP SECTION */
+.targets-section { background: var(--navy); }
+
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  margin-top: 3rem;
+}
+
+.country-block {
+  background: var(--navy);
+  padding: 1.5rem;
+  transition: background 0.2s;
+  cursor: default;
+}
+.country-block:hover { background: rgba(26,110,245,0.08); }
+
+.country-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--text-bright);
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+
+.country-incidents {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.country-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-top: 0.8rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+
+/* PLATFORM BAR */
+.platform-section {
+  background: #07090f;
+  border-top: 1px solid var(--border);
+}
+
+.platform-bars {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.plat-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.plat-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  width: 80px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.plat-track {
+  flex: 1;
+  height: 24px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.plat-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  border-radius: 2px;
+  animation: growBar 1.5s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.plat-fill.x { background: linear-gradient(90deg, #1a3070, #1a6ef5); }
+.plat-fill.other { background: linear-gradient(90deg, #1a2a4a, #2a3f6a); }
+.plat-fill.fb { background: linear-gradient(90deg, #1a3040, #1a5080); }
+.plat-fill.tg { background: linear-gradient(90deg, #1a3050, #1a4070); }
+
+/* ARMENIA-MOLDOVA */
+.transition-section {
+  background: var(--navy);
+  border-top: 1px solid var(--border);
+}
+
+.narrative-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin-top: 3rem;
+}
+
+.narrative-block {
+  background: var(--navy);
+  padding: 2.5rem;
+}
+
+.narr-country {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.narr-themes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.narr-theme {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #b8cce0;
+}
+
+.narr-theme-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--red);
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+}
+
+/* AI SECTION */
+.ai-section {
+  background: #07090f;
+  border-top: 1px solid var(--border);
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 3rem;
+}
+
+.ai-block {
+  background: var(--navy);
+  padding: 2rem;
+  position: relative;
+}
+
+.ai-block-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ai-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.ai-block-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.ai-examples {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ai-examples li {
+  font-size: 0.9rem;
+  color: #b8cce0;
+  font-weight: 300;
+  padding-left: 1rem;
+  position: relative;
+  border-left: 1px solid rgba(245,166,35,0.2);
+}
+
+/* CONCLUSION */
+.conclusion-section {
+  background: var(--blue-mid);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 8rem 8vw;
+}
+
+.conclusion-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-bright);
+  max-width: 800px;
+  margin: 2rem auto 3rem;
+  line-height: 1.5;
+}
+
+.source-note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+/* FOOTER */
+footer {
+  background: var(--deep);
+  border-top: 1px solid var(--border);
+  padding: 2rem 8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-left {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.footer-right {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent2);
+}
+
+/* DIVIDER */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0;
+}
+
+/* PULL QUOTE */
+.pull-quote {
+  padding: 3rem 8vw;
+  background: rgba(26,110,245,0.05);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.pq-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--accent2);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.pq-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--text-bright);
+  max-width: 600px;
+}
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+  background: rgba(26,110,245,0.08);
+  border: 1px solid rgba(26,110,245,0.25);
+  border-left: 3px solid var(--accent);
+  padding: 1.5rem 2rem;
+  margin: 2rem 0;
+}
+
+.highlight-box p {
+  font-size: 1rem;
+  color: var(--text);
+  font-weight: 300;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .phases-grid,
+  .deterrence-grid,
+  .narrative-grid,
+  .ai-grid { grid-template-columns: 1fr; }
+  .incident-item { grid-template-columns: 1fr; }
+  .incident-item::before { display: none; }
+  .hero-meta { flex-direction: column; gap: 1.5rem; }
+  section { padding: 4rem 5vw; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">EEAS FIMI-RAPPORT 2026 // <span style="color:var(--text-dim);">Visualiserat av</span> SVENSK OSINT</div>
+  <nav>
+    <a href="#trender">Trender</a>
+    <a href="#incidenter">Incidenter</a>
+    <a href="#aktorer">Aktörer</a>
+    <a href="#avskräckning">Motåtgärder</a>
+    <a href="#ai">AI</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">EEAS 4:e rapport · Mars 2026 · Informationsoperationer</div>
+    <h1>Utländsk<br><em>Information&shy;s&shy;manipulation</em><br>& Interferens</h1>
+    <p class="hero-sub">En operativ hotanalys av utländsk informationsmanipulation och politisk inblandning globalt under 2025 — aktörer, metoder, mål och motåtgärder.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="num red">540</span>
+        <span class="label">Dokumenterade incidenter</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="num amber">10 500</span>
+        <span class="label">Aktiva kanaler</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="num cyan">100+</span>
+        <span class="label">Länder drabbade</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="num" style="color:var(--green);">43 000</span>
+        <span class="label">Innehållsenheter registrerade</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    Rulla ned
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-grid">
+    <div class="stat-block">
+      <span class="stat-num red">29%</span>
+      <span class="stat-label">Tillskrivet Ryssland</span>
+      <p class="stat-desc">157 incidenter direkt kopplade till ryska statliga aktörer och ombud.</p>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num cyan">6%</span>
+      <span class="stat-label">Tillskrivet Kina</span>
+      <p class="stat-desc">31 incidenter kopplade till kinesiska statsnära aktörer och IMS-nätverk.</p>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num" style="color:#5a7aaa;">65%</span>
+      <span class="stat-label">Ej tillskrivna</span>
+      <p class="stat-desc">348 incidenter med samordningspår mot kända infrastrukturer — utan formell attribution.</p>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num amber">27%</span>
+      <span class="stat-label">Innehöll AI-metoder</span>
+      <p class="stat-desc">En ökning med 259% jämfört med 2024. Från 41 till 147 incidenter med AI-verktyg.</p>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num green">88%</span>
+      <span class="stat-label">Observationer på X</span>
+      <p class="stat-desc">Plattformen X dominerar som spridningskanal för FIMI-innehåll globalt.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ATTRIBUTION VISUAL -->
+<section id="trender">
+  <div class="section-label">Del 1 // Incidentdata 2025</div>
+  <h2 class="section-title">Aktörsattribution & Infrastruktur</h2>
+  <p style="color:var(--text-dim);max-width:700px;font-weight:300;">Av de 10 500 kanaler som identifierades utgör synliga, statskontrollerade källor bara ytan. Det egentliga hotet döljs under den — täckt av falska identiteter, anonyma nätverk och svårtillskrivna aktörer.</p>
+
+  <div class="attribution-visual" style="margin-top:3rem;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:2rem;">Andel incidenter per tillskriven aktör</div>
+    <div class="attr-bar-container">
+      <div class="attr-bar-row">
+        <div class="attr-bar-label">🇷🇺 Ryssland</div>
+        <div class="attr-bar-track">
+          <div class="attr-bar-fill russia" style="width:29%">29%</div>
+        </div>
+      </div>
+      <div class="attr-bar-row">
+        <div class="attr-bar-label">🇨🇳 Kina</div>
+        <div class="attr-bar-track">
+          <div class="attr-bar-fill china" style="width:6%">6%</div>
+        </div>
+      </div>
+      <div class="attr-bar-row">
+        <div class="attr-bar-label">⬜ Otillskrivet</div>
+        <div class="attr-bar-track">
+          <div class="attr-bar-fill unattr" style="width:65%">65% — med koordineringsindikatorer</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;">
+      <div style="padding:1rem;border:1px solid var(--border);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;">Officiella statskanaler</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1.4rem;color:var(--text-bright);margin-top:0.3rem;">2,5%</div>
+      </div>
+      <div style="padding:1rem;border:1px solid var(--border);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;">Statliga medier</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1.4rem;color:var(--text-bright);margin-top:0.3rem;">7%</div>
+      </div>
+      <div style="padding:1rem;border:1px solid var(--border);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;">Statsanknutna kanaler</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1.4rem;color:var(--text-bright);margin-top:0.3rem;">4,5%</div>
+      </div>
+      <div style="padding:1rem;border:1px solid var(--border);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;">Statsalignerade — dolda</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1.4rem;color:var(--red);margin-top:0.3rem;">86%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRIES TARGETED -->
+<section class="targets-section" id="mål">
+  <div class="section-label">Del 1 // Geografiska mål</div>
+  <h2 class="section-title">Mest utsatta länder 2025</h2>
+
+  <div class="country-grid">
+    <div class="country-block">
+      <div class="country-name">🇺🇦 Ukraina</div>
+      <div class="country-incidents" style="color:var(--red);">112</div>
+      <div class="country-bar" style="width:100%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇫🇷 Frankrike</div>
+      <div class="country-incidents" style="color:var(--red);">107</div>
+      <div class="country-bar" style="width:95%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇲🇩 Moldavien</div>
+      <div class="country-incidents" style="color:var(--amber);">94</div>
+      <div class="country-bar" style="width:84%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇩🇪 Tyskland</div>
+      <div class="country-incidents" style="color:var(--amber);">71</div>
+      <div class="country-bar" style="width:63%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇺🇸 USA</div>
+      <div class="country-incidents">51</div>
+      <div class="country-bar" style="width:45%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇬🇧 Storbritannien</div>
+      <div class="country-incidents">36</div>
+      <div class="country-bar" style="width:32%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇦🇲 Armenien</div>
+      <div class="country-incidents" style="color:var(--accent2);">18</div>
+      <div class="country-bar" style="width:16%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇧🇪 Belgien</div>
+      <div class="country-incidents">16</div>
+      <div class="country-bar" style="width:14%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇸🇾 Syrien</div>
+      <div class="country-incidents">15</div>
+      <div class="country-bar" style="width:13%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇷🇴 Rumänien</div>
+      <div class="country-incidents">14</div>
+      <div class="country-bar" style="width:12%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇯🇵 Japan</div>
+      <div class="country-incidents">13</div>
+      <div class="country-bar" style="width:11%"></div>
+    </div>
+    <div class="country-block">
+      <div class="country-name">🇨🇮 Elfenbenskusten</div>
+      <div class="country-incidents">13</div>
+      <div class="country-bar" style="width:11%"></div>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:2rem;">
+    <p><strong style="color:var(--accent2);">Sverige nämns explicit</strong> som ett av de EU-länder vars kommande val bedöms som ett sannolikt mål för rysk påverkansverksamhet. Tillsammans med Slovenien, Ungern, Bulgarien, Cypern, Estland, Lettland och Danmark flaggas Sverige för förhöjd risk inför kommande val.</p>
+  </div>
+</section>
+
+<!-- INCIDENTS -->
+<section class="incident-section" id="incidenter">
+  <div class="section-label">Del 1 // Dokumenterade händelser</div>
+  <h2 class="section-title">Konkreta incidentexempel 2025</h2>
+  <p style="color:var(--text-dim);max-width:700px;font-weight:300;margin-bottom:1rem;">Nedanstående händelser är hämtade ur EEAS dokumentation och illustrerar de metoder och aktörer som rapporten kartlägger.</p>
+
+  <div class="incident-list">
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🇲🇩 Moldavien</div>
+        <div class="incident-date">September 2025</div>
+        <span class="card-tag tag-russia">Ryssland</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">TikTok-störning: 13 000 oautentiska konton inför parlamentsval</div>
+        <div class="incident-desc">TikTok identifierade och avbröt över 13 000 koordinerade inautentiska konton aktiva under Moldaviens parlamentsval. Kontona publicerade tematiskt identiskt, sannolikt AI-genererat, innehåll syftande till att misskreditera regeringen och förstärka pro-oppositionella narrativ. Kopplade till Storm-1516 och Operation Overload.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🇩🇪 Tyskland</div>
+        <div class="incident-date">Jan–Feb 2025</div>
+        <span class="card-tag tag-russia">Ryssland</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">AI-genererade apokalyptiska bilder inför riksdagsval sprids av CIB-nätverk</div>
+        <div class="incident-desc">Ryska CIB-konton spred AI-genererade bilder föreställande apokalyptiska tyska stadslandskap, kaos och brottslighet — syftande till att misskreditera specifika partier medan pro-Kremlin-alternativ lyftes fram. Storm-1516-nätverk skapade 453 webbplatser indelade i nätverk riktade mot tyska, franska, amerikanska och moldaviska målgrupper.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🇨🇿 Tjeckien</div>
+        <div class="incident-date">2025</div>
+        <span class="card-tag tag-russia">Ryssland</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">Hundratals anonyma TikTok-konton sprider pro-Kremlinavgiftningsinnehåll</div>
+        <div class="incident-desc">I samband med de tjeckiska parlamentsvalen aktiverades hundratals anonyma TikTok-konton koordinerat för spridning av pro-ryska narrativ. Mönstret bekräftar den ryska välvalsspelböckens fas 1: konsolidering av informationsutrymmet månader innan valdag.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🇵🇱 Polen</div>
+        <div class="incident-date">2025</div>
+        <span class="card-tag tag-russia">Ryssland</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">Falska dokument påstår ukrainskt valmanipulation — sprids via Telegram</div>
+        <div class="incident-desc">Oattribuerade Telegram-kanaler distribuerade fabricerade dokument påstående ukrainsk inblandning i polska val. Parallellt spreds skrämselmaterial om terrorhot och påstådda terrorattacker på valdagen — en typisk fas 3-manöver ur den ryska valspelsboken.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🌍 Afrika (subsaharisk)</div>
+        <div class="incident-date">2025</div>
+        <span class="card-tag tag-russia">Ryssland / Meta</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">META bryter två ryskanknutna influeranskampanjer med lokala uppdragstagare</div>
+        <div class="incident-desc">Meta avbröt två kampanjer riktade mot afrikanska länder där lokala "för-hire"-individer genomförde påverkansoperationer sannolikt på uppdrag av ryskbaserade aktörer. Kampanjerna försökte kringgå politisk annonsdetektering och använde fejkkonton för att fortsätta operera efter initiala plattformsåtgärder.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🌐 Europa</div>
+        <div class="incident-date">Jan 2025</div>
+        <span class="card-tag tag-hybrid">Europol SIMCARTEL</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">Operation SIMCARTEL: 7 gripna, 49 miljoner fejkkonton avvecklade</div>
+        <div class="incident-desc">Europol ledde insatsen som resulterade i gripen av sju cyberkriminella och nedstängning av ett nätverk ansvarigt för 49 miljoner fejkkonton använda på sociala medier och meddelandeplattformar — konton utformade för att dölja identiteter och underlätta FIMI-operationer.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🇺🇦 Ukraina</div>
+        <div class="incident-date">2025</div>
+        <span class="card-tag tag-russia">Ryssland</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">Fabricerad karta påstår "Koalition av villiga" planerar att dela Ukraina</div>
+        <div class="incident-desc">Telegram-kanaler distribuerade en oautentisk karta falskt tillskriven franska väpnade styrkor, påstående att länder i "Koalition av villiga" planerat att dela Ukraina som betalning för ekonomiskt stöd. Illustrerar hur FIMI-aktörer utnyttjar officiella symboler för att ge falsk evidens trovärdighet.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🌐 Europa / NoName057</div>
+        <div class="incident-date">2025</div>
+        <span class="card-tag tag-hybrid">Hybrid</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">Europol-operation slår mot ryskanknutet DDoS-nätverk NoName057(16)</div>
+        <div class="incident-desc">En europeisk internationell operation slog mot infrastrukturen bakom det pro-ryska cyberkriminalitetsnätverket NoName057(16), kopplat till en serie DDoS-attacker mot Ukraina och dess allierade — ett exempel på gränssnittet mellan FIMI och cyberoperationer.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🌐 Global</div>
+        <div class="incident-date">2025 (löpande)</div>
+        <span class="card-tag tag-china">Kina / Spamouflage</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">Spamouflage: AI-videor utger sig för att vara dissidenter på Bluesky</div>
+        <div class="incident-desc">Det kinesiska IMS Spamouflage använde AI-assisterade impersonationsvideor för att imitera oppositionsröster. Exempelvis fabricerades en video där en dissident anklagade den spanska regeringen och NGO Safeguard Defenders för korruption — för att sedan användas för att mobilisera mot den verkliga dissidenten.</div>
+      </div>
+    </div>
+
+    <div class="incident-item">
+      <div class="incident-meta">
+        <div class="incident-country">🇦🇲 Armenien</div>
+        <div class="incident-date">April 2025–</div>
+        <span class="card-tag tag-russia">Ryssland</span>
+      </div>
+      <div class="incident-content">
+        <div class="incident-title">Storm-1516 börjar rikta sig mot armeniska parlamentsval (juni 2026) — 14 månader i förväg</div>
+        <div class="incident-desc">Storm-1516 inledde riktade operationer mot Armenien redan i april 2025 — mer än ett år före valdagen. Narrativen speglar exakt de teman som användes mot Moldavien: moralisk depravation, korruption, utländskt inflytande och suveränitetsförlust mot grannländer. Innehållet distribueras primärt på västeuropeiska språk, inte armeniska.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM BAR CHART -->
+<section class="platform-section">
+  <div class="section-label">Del 1 // Plattformsdata</div>
+  <h2 class="section-title">Distribution av observerbara innehållsenheter per plattform</h2>
+  <p style="color:var(--text-dim);font-weight:300;max-width:600px;">19 unika plattformar registrerades. Sociala medier och meddelandeappar är fortfarande det billigaste och mest effektiva verktyget för att nå stora målgrupper globalt.</p>
+
+  <div class="platform-bars">
+    <div class="plat-row">
+      <div class="plat-name">X</div>
+      <div class="plat-track">
+        <div class="plat-fill x" style="width:88%">88%</div>
+      </div>
+    </div>
+    <div class="plat-row">
+      <div class="plat-name">Webb</div>
+      <div class="plat-track">
+        <div class="plat-fill other" style="width:7%">7%</div>
+      </div>
+    </div>
+    <div class="plat-row">
+      <div class="plat-name">Facebook</div>
+      <div class="plat-track">
+        <div class="plat-fill fb" style="width:2%">2%</div>
+      </div>
+    </div>
+    <div class="plat-row">
+      <div class="plat-name">Telegram</div>
+      <div class="plat-track">
+        <div class="plat-fill tg" style="width:1%">1%</div>
+      </div>
+    </div>
+    <div class="plat-row">
+      <div class="plat-name">YouTube</div>
+      <div class="plat-track">
+        <div class="plat-fill other" style="width:1%">1%</div>
+      </div>
+    </div>
+  </div>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--text-dim);margin-top:1.5rem;letter-spacing:0.1em;">Telegram dominerar bland östeuropeiska målgrupper. Facebook används framförallt i operationer mot afrikanska länder. X är överrepresenterat på grund av att samordnade falska kontonnätverk enkelt kan skapas och att tillgången till analysdata är begränsad.</p>
+</section>
+
+<!-- RUSSIA SECTION -->
+<section id="aktorer" style="background:#07090f;">
+  <div class="section-label">Del 1 // Ryssland som hotaktör</div>
+  <h2 class="section-title">Ryska FIMI-aktiviteter 2025</h2>
+  <p style="color:var(--text-dim);max-width:700px;font-weight:300;">Ryssland använder informationsmanipulation som ett av sina viktigaste maktmedel, fullt integrerat i den bredare hybridstrategin. Budgeten för statliga medier uppgår till <strong style="color:var(--text-bright);">146,3 miljarder rubel (≈1,56 miljarder EUR)</strong> under 2026 — 7% mer än 2025.</p>
+
+  <div class="card-grid" style="margin-top:3rem;">
+    <div class="card">
+      <span class="card-tag tag-russia">Strategisk inriktning</span>
+      <div class="card-title">Primärt mål: Ukrainas internationella stöd</div>
+      <div class="card-body">Ryssland koncentrerade sina resurser på att undergräva det internationella stödet för Ukraina. EU-ledare framställdes som aktörer som tjänar på invasionen och vill förlänga kriget. Ekonomiskt bistånd skildrades som ett slöseri med skattemedel.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-russia">5D-metoder: Förvrängning & Splittring</span>
+      <div class="card-title">Söndra och förvrida — dominerande taktik</div>
+      <div class="card-body">Radaranalys visar tydlig övervikt mot "Distort" (omformning av befintlig information) och "Divide" (förstärkning av samhällsklyftor). EU framställs omväxlande som antidemokratiskt och aggressivt — eller alltför svagt. EU:s Democracy Shield utmålas som ett auktoritärt projekt.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-russia">SVR:s roll</span>
+      <div class="card-title">Rysk underrättelsetjänst mer synlig i narrativproduktion</div>
+      <div class="card-body">SVR utfärdar officiella uttalanden med falska eller ogrundade påståenden som sedan förstärks av informationsnätverk. Under 2025 inkluderade detta falska anklagelser om EU- och NATO-stödda planer för att destabilisera Moldavien, Serbien och Georgien.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-russia">Inhemsk censur</span>
+      <div class="card-title">Hårdare informationskontroll inom Ryssland</div>
+      <div class="card-body">Mer än 1 000 individer och organisationer har drabbats av "utländsk agent"- och terroristlagstiftning. Ryssland inför böter för sökning efter "extremistiskt" innehåll online. WhatsApp, YouTube och Telegram begränsas ytterligare för ryska användare.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-russia">Global räckvidd</span>
+      <div class="card-title">Afrika och Latinamerika kvarstår som prioriterade regioner</div>
+      <div class="card-body">Rysk verksamhet i Afrika och Latinamerika finansieras via dolda nätverk. Portal Kombat registrerade 26 nya underdomäner riktade mot specifika regioner. Det tredje Ryssland-Afrika-toppmötet planeras användas för att sprida budskap om en "multipolär världsordning".</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-hybrid">Hybrid</span>
+      <div class="card-title">Informationsoperationer samordnas med fysiska aktioner</div>
+      <div class="card-body">Drönarkränkningar, sabotage och attacker mot kritisk infrastruktur i Polen, Rumänien, Litauen och Estland åtföljdes av informationskampanjer utformade för att forma den allmänna uppfattningen om händelserna och testa ländernas responsförmåga.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASES -->
+<section class="phases-section">
+  <div class="section-label">Del 1 // Valstörningsmetodik</div>
+  <h2 class="section-title">Den ryska valspelsboken — tre faser</h2>
+  <p style="color:var(--text-dim);max-width:700px;font-weight:300;">Baserad på EEAS-övervakning av valen i Tyskland, Polen, Rumänien, Moldavien, Tjeckien och Elfenbenskusten. Mönstret är återkommande och förutsägbart — och kan därmed motverkas i förväg.</p>
+
+  <div class="phases-grid">
+    <div class="phase-block">
+      <div class="phase-number">01</div>
+      <div class="phase-title">Kontroll av informationsutrymmet & delegitimering av ledare</div>
+      <div class="phase-desc">Månader före valdagen konsoliderar Ryssland sina egna kanaler och startar kampanjer för att misskreditera pro-EU-kandidater. Återkommande påståenden: korruption, politisk repression, hälsoproblem, att lokala ledare är marionetter för EU-intressen.</div>
+      <div class="phase-example">Exempel: President Maia Sandu (Moldavien) och PM Dorin Recean utmålades som moraliskt korrupta månader före valet. Identiskt mönster mot Olaf Scholz, Robert Habeck och Friedrich Merz inför det tyska valet.</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-number">02</div>
+      <div class="phase-title">Utnyttjande av inhemska spänningar under valrörelsen</div>
+      <div class="phase-desc">När valet närmar sig utnyttjar de ryska nätverken inhemska frågor för att fördjupa polarisering. Statliga institutioner läggs till som mål. Syftet är att splittra och försvaga det politiska samförståndet.</div>
+      <div class="phase-example">Exempel: I Tyskland — invandring. I Polen — flyktingmotstånd. I Moldavien — censurpåståenden, fabrikerade krigsvarningar mot Ryssland. I både Tyskland och Moldavien: energi- och ekonomifrågor riktade mot sittande regeringar.</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-number">03</div>
+      <div class="phase-title">Undergrävning av valets trovärdighet</div>
+      <div class="phase-desc">Veckor före och under valdagen intensifieras insatsen: valets legitimitet ifrågasätts, röstabstention uppmuntras, skrämselmaterial om säkerhetshot sprids.</div>
+      <div class="phase-example">Exempel: I Tyskland och Polen spreds larm om säkerhetshot och påstådda terrorattacker på valdagen. Falska dokument om ukrainskt valinflytande distribuerades i Polen via Telegram-kanaler.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section class="ai-section" id="ai">
+  <div class="section-label">Del 1 // AI i FIMI-operationer</div>
+  <h2 class="section-title">Artificiell intelligens som vapensystem</h2>
+
+  <div class="pull-quote" style="margin:3rem 0;padding:2rem;background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.2);">
+    <div class="pq-stat" style="color:var(--amber);">+259%</div>
+    <div class="pq-text">Ökning av AI-relaterade metoder i registrerade incidenter — från 41 fall (2024) till 147 fall (2025). AI är nu fullt inbäddad i ryska och kinesiska operationer.</div>
+  </div>
+
+  <div class="ai-grid">
+    <div class="ai-block">
+      <div class="ai-block-header">
+        <div class="ai-icon">✍️</div>
+        <div class="ai-block-title">Generativ text</div>
+      </div>
+      <ul class="ai-examples">
+        <li>Artiklar och inlägg produceras i massvolym med nästan identiska mallar, automatiskt anpassade till varje språk</li>
+        <li>RRN Media Brands publicerade i snitt 15 AI-genererade artiklar per vecka, många kopplade till MGIMO i Moskva</li>
+        <li>Portal Kombat spred ca 10 000 artiklar per dag via 101 webbplatser</li>
+        <li>LLM-förgiftning: Portal Kombat misstänks medvetet fylla informationsutrymmet med lågkvalitativt flerspråkigt material för att påverka AI-modellers träningsdata</li>
+      </ul>
+    </div>
+    <div class="ai-block">
+      <div class="ai-block-header">
+        <div class="ai-icon">🎬</div>
+        <div class="ai-block-title">Syntetiskt ljud och video</div>
+      </div>
+      <ul class="ai-examples">
+        <li>Storm-1516 och Operation Overload gick från generiska AI-röster till avancerad röstkloning av verkliga personer</li>
+        <li>Operation Overload publicerade upp till 20 videor per dag — mer än 700 videor under 2025</li>
+        <li>Spamouflage använde AI-videor för att imitera dissidenter och falskt tillskriva dem anklagelser mot regeringar</li>
+        <li>Falsos Amigos (kinesisk operation) använde Dall-E för att skapa profilbilder och logotyper för att dölja det statliga ursprunget</li>
+      </ul>
+    </div>
+    <div class="ai-block">
+      <div class="ai-block-header">
+        <div class="ai-icon">🖼️</div>
+        <div class="ai-block-title">Syntetiska bilder</div>
+      </div>
+      <ul class="ai-examples">
+        <li>AI-genererade foton, tecknade bilder och logotyper ökade trovärdigheten hos fejkwebbplatser och falska konton</li>
+        <li>Inför det tyska valet spreds AI-bilder av apokalyptiska stadslandskap för att misskreditera specifika partier</li>
+        <li>Spamouflage producerade minst 50 AI-serieutsnitt som framställde EU som underordnad USA</li>
+        <li>Kognitivt kaos: upprepad exponering för känsloladdade AI-bilder eroderar medborgarnas tillit till informationsmiljön</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CHINA SECTION -->
+<section style="background:var(--navy);">
+  <div class="section-label">Del 1 // Kina som hotaktör</div>
+  <h2 class="section-title">Kinesiska FIMI-aktiviteter 2025</h2>
+  <p style="color:var(--text-dim);max-width:700px;font-weight:300;">Kina strävar efter att framstå som en pålitlig global stormakt, och använder sin informationsinfrastruktur för att minska västerländskt inflytande — inom internationella relationer, global styrning och teknikstandarder.</p>
+
+  <div class="card-grid" style="margin-top:3rem;">
+    <div class="card">
+      <span class="card-tag tag-china">5D-metoder: Avfärdande</span>
+      <div class="card-title">Västerländsk kritik avfärdas som partisk</div>
+      <div class="card-body">Radaranalys visar stark övervikt mot "Dismiss" — att avfärda kritik mot Kina som politiskt färgad. Kina positioneras som en fredsbevarande makt och pålitlig handelspartner, framförallt gentemot länder i det globala Syd.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-china">TIS</span>
+      <div class="card-title">Gränsöverskridande informationsundertryckning</div>
+      <div class="card-body">Kinas svårspårade men allvarliga taktik: hot och påtryckningar som syftar till utbredd självcensur utanför landets gränser. Riktar sig mot medier, näringsliv, akademi, civilsamhälle och diasporaindivider — via teknologisk, psykologisk, rättslig och ekonomisk press.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-china">Falsos Amigos</span>
+      <div class="card-title">12 skenbart oberoende webbplatser kopplade till CCTV/CGTN</div>
+      <div class="card-body">Graphika avslöjade att ett nätverk av ca 12 webbplatser i verkligheten ägs av Global International Video Communications (GIVC) — ett statsägt bolag grundat av CCTV och CGTN. AI används för att skriva om och översätta CGTN-material till "egna" artiklar anpassade för lokala målgrupper.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-china">Paperwall</span>
+      <div class="card-title">108 nya domäner, 40 nya länder, 15 nya språk</div>
+      <div class="card-body">Paperwall-nätverket genomgick sin hittills största expansion. PR-firman Haimai och mellanhänder som Times Newswire används som täckmantel. Webbplatserna fylls med automatöversatt innehåll från ryska statliga medier — synliga i nätverkskartorna.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-china">EU–Kina-narrativ</span>
+      <div class="card-title">EU framställs som underordnad USA</div>
+      <div class="card-body">Narrativ om att EU följer USA blint i frågor om Gaza, Ukraina och handelspolitik. Kring EU–Kina-toppmötet i juli 2025 spreds budskap om att EU och Kina borde bygga en ny multilateral ordning som alternativ till det amerikanska systemet.</div>
+    </div>
+    <div class="card">
+      <span class="card-tag tag-hybrid">Rysk-kinesisk samverkan</span>
+      <div class="card-title">Opportunistisk korsförstärkning</div>
+      <div class="card-body">Kinesiska medier gav plattform åt ryska röster kring SCO-toppmötet och Segerdag. Samordningen är fortfarande mestadels opportunistisk — men delade "inhyrda" förstärkningsnätverk gör det möjligt för båda aktörerna att använda samma kanalinfrastruktur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMS TABLE -->
+<section class="ims-section" id="ims">
+  <div class="section-label">Del 3 // Infrastrukturanalys</div>
+  <h2 class="section-title">Information Manipulation Sets (IMS) — Aktivitet 2025</h2>
+  <p style="color:var(--text-dim);max-width:700px;font-weight:300;">Ett IMS är en hotaktörs digitala fingeravtryck — en samling beteenden, verktyg, metoder och resurser som antas komma från samma aktör. Nedan visas de nio primära IMS som kartlagts i rapporten.</p>
+
+  <table class="ims-table">
+    <thead>
+      <tr>
+        <th>IMS-namn</th>
+        <th>Aktör</th>
+        <th>Primär metod</th>
+        <th>Aktivitetsnivå 2025</th>
+        <th>Organisk räckvidd</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="ims-name">Storm-1516 / CopyCop / False Façade</div></td>
+        <td><span class="ims-actor ru">RU-alignerad</span></td>
+        <td style="font-size:0.85rem;color:var(--text-dim);">Fabrikerade webbplatser, legitima mediaplattformar, influencers, 453 domäner</td>
+        <td>
+          <div class="ims-activity-bar">
+            <div class="ims-dots">
+              <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);">Fördubblad produktion 2025</span>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--green);">5K–4M visningar</td>
+      </tr>
+      <tr>
+        <td><div class="ims-name">Doppelgänger</div></td>
+        <td><span class="ims-actor ru">RU (SDA/Struktura)</span></td>
+        <td style="font-size:0.85rem;color:var(--text-dim);">Typosquatting av mediedomäner, CIB på X</td>
+        <td>
+          <div class="ims-activity-bar">
+            <div class="ims-dots">
+              <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);">Stabil, något minskad</span>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);">Låg, inflated</td>
+      </tr>
+      <tr>
+        <td><div class="ims-name">Portal Kombat (Pravda-nätverket)</div></td>
+        <td><span class="ims-actor ru">RU-alignerad</span></td>
+        <td style="font-size:0.85rem;color:var(--text-dim);">≈10 000 artiklar/dag, 101 webbplatser, 26 nya subdomäner (Baskien, Balkan, Republika Srpska)</td>
+        <td>
+          <div class="ims-activity-bar">
+            <div class="ims-dots">
+              <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);">Ökad, regional expansion</span>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);">Låg, LLM-grooming</td>
+      </tr>
+      <tr>
+        <td><div class="ims-name">Operation Overload (Matryoshka)</div></td>
+        <td><span class="ims-actor ru">RU-alignerad</span></td>
+        <td style="font-size:0.85rem;color:var(--text-dim);">Impersonationsvideor, seeder-amplifier-schema på X och Telegram</td>
+        <td>
+          <div class="ims-activity-bar">
+            <div class="ims-dots">
+              <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);">700+ videor 2025</span>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);">Begränsad</td>
+      </tr>
+      <tr>
+        <td><div class="ims-name">RRN / Media Brands</div></td>
+        <td><span class="ims-actor ru">RU (SDA)</span></td>
+        <td style="font-size:0.85rem;color:var(--text-dim);">≈5 oautentiska mediamärken riktade mot DE, FR, IT, PL, TR, US, MENA. Omvarumärkt som "Researchers and Reporters Network"</td>
+        <td>
+          <div class="ims-activity-bar">
+            <div class="ims-dots">
+              <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);">15 art/vecka</span>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);">Inflated</td>
+      </tr>
+      <tr>
+        <td><div class="ims-name">Spamouflage</div></td>
+        <td><span class="ims-actor cn">CN-alignerad</span></td>
+        <td style="font-size:0.85rem;color:var(--text-dim);">50+ plattformar, AI-impersonationsvideor, AI-serier, dissident-targeting</td>
+        <td>
+          <div class="ims-activity-bar">
+            <div class="ims-dots">
+              <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);">Förbättrad AI-taktik</span>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);">Låg</td>
+      </tr>
+      <tr>
+        <td><div class="ims-name">Paperwall</div></td>
+        <td><span class="ims-actor cn">CN (Haimai/TN)</span></td>
+        <td style="font-size:0.85rem;color:var(--text-dim);">108 nya domäner, 40 nya länder, 15 nya språk, automatöversatt statligt innehåll</td>
+        <td>
+          <div class="ims-activity-bar">
+            <div class="ims-dots">
+              <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);">Störst expansion sedan 2023</span>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);">Ingen interaktion</td>
+      </tr>
+      <tr>
+        <td><div class="ims-name">HaiEnergy</div></td>
+        <td><span class="ims-actor cn">CN-alignerad</span></td>
+        <td style="font-size:0.85rem;color:var(--text-dim);">Innehållsdistribution, riktad mot Afrika, Mellanöstern, Sydostasien, Australien</td>
+        <td>
+          <div class="ims-activity-bar">
+            <div class="ims-dots">
+              <div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);">Fortsatt aktiv</span>
+          </div>
+        </td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);">Låg</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ARMENIA-MOLDOVA TRANSITION -->
+<section class="transition-section">
+  <div class="section-label">Del 3 // Framåtblick</div>
+  <h2 class="section-title">Skiftande mål: Från Moldavien till Armenien</h2>
+  <p style="color:var(--text-dim);max-width:700px;font-weight:300;">Analysen av ryska kampanjer riktade mot de armeniska parlamentsvalen (juni 2026) visar slående likheter med dem som genomfördes mot Moldavien inför presidentvalet 2025.</p>
+
+  <div class="narrative-grid">
+    <div class="narrative-block">
+      <div class="narr-country">🇲🇩 Moldavien — Presidentval 2025 (mål: Maia Sandu & Dorin Recean)</div>
+      <ul class="narr-themes">
+        <li class="narr-theme">
+          <span class="narr-theme-num">01</span>
+          Moralisk depravation: Sandu och PAS anklagades grundlöst för att exploatera minderåriga
+        </li>
+        <li class="narr-theme">
+          <span class="narr-theme-num">02</span>
+          Korruption: Storm-1516 fabricerade berättelser om missbruk av offentliga resurser för privat vinning
+        </li>
+        <li class="narr-theme">
+          <span class="narr-theme-num">03</span>
+          Utländskt inflytande: Ledarskap framställt som tjänare åt EU och NATO snarare än egna medborgare
+        </li>
+        <li class="narr-theme">
+          <span class="narr-theme-num">04</span>
+          Suveränitetsförlust: Moldavien riskerar att absorberas av Rumänien
+        </li>
+        <li class="narr-theme">
+          <span class="narr-theme-num">05</span>
+          Traditionella värderingar: Sandu framställdes som normbryterska kring HBTQ+-frågor
+        </li>
+      </ul>
+    </div>
+    <div class="narrative-block">
+      <div class="narr-country">🇦🇲 Armenien — Parlamentsval juni 2026 (mål: PM Nikol Pashinyan)</div>
+      <ul class="narr-themes">
+        <li class="narr-theme">
+          <span class="narr-theme-num">01</span>
+          Moralisk depravation: Pashinyan och PAS anklagades identiskt grundlöst för att exploatera minderåriga
+        </li>
+        <li class="narr-theme">
+          <span class="narr-theme-num">02</span>
+          Korruption: Samma Storm-1516-fabriceringsstruktur om personlig vinst från offentliga medel
+        </li>
+        <li class="narr-theme">
+          <span class="narr-theme-num">03</span>
+          Utländskt inflytande: EU, NATO och Frankrike som marionettspelare
+        </li>
+        <li class="narr-theme">
+          <span class="narr-theme-num">04</span>
+          Suveränitetsförlust: Armenien riskerar att absorberas av Turkiet och Azerbajdzjan
+        </li>
+        <li class="narr-theme">
+          <span class="narr-theme-num">05</span>
+          Religion: Pashinyan anklagas för att vilja ersätta kristna symboler med islamiska
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:2rem;">
+    <p>Innehållet sprids <strong style="color:var(--accent2);">framförallt på västeuropeiska språk</strong> — inte på rumänska, armeniska eller ryska. Det tyder på att syftet är att nå en bredare europeisk publik snarare än enbart moldaviska eller armeniska väljare. Målet är att förstärka fördomar och spänningar inom EU och grannländer.</p>
+  </div>
+
+  <div style="margin-top:2rem;padding:2rem;background:rgba(232,37,58,0.06);border:1px solid rgba(232,37,58,0.2);">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;">Tidslinjebedömning</div>
+    <p style="font-size:0.95rem;color:var(--text-dim);font-weight:300;">Storm-1516 inledde riktade operationer mot Armenien redan i <strong style="color:var(--text-bright);">april 2025</strong> — mer än 14 månader före valdagen. Operation Overload skiftade fokus till Armenien när det moldaviska valet var avslutat. Ryska IMS bedöms komma att bygga ut en infrastruktur jämförbar med Moldavien-operationen inför juni 2026.</p>
+  </div>
+</section>
+
+<!-- DETERRENCE -->
+<section class="deterrence-section" id="avskräckning">
+  <div class="section-label">Del 2 // FIMI Deterrence Playbook</div>
+  <h2 class="section-title">Från hotanalys till motåtgärder</h2>
+  <p style="color:var(--text-dim);max-width:700px;font-weight:300;">FIMI-aktörer har bidragit till ett "FIMI-som-tjänst"-ekosystem: ett flerskiktat kommersiellt system där operationer planeras, finansieras och läggs ut på underleverantörer. Effektiva motåtgärder kräver att kalkylen vänds — det ska kosta mer än det ger att genomföra FIMI.</p>
+
+  <div class="deterrence-grid">
+    <div class="deterrence-block" data-icon="🏛️">
+      <span class="det-tag">Instrument 1</span>
+      <div class="det-title">Sanktioner</div>
+      <ul class="det-list">
+        <li>Riktar sig mot aktörer och de ekonomiska och tekniska strukturer som möjliggör operationerna</li>
+        <li>EU har listat ca 150 individer och organisationer under Ukrainas territoriella integritetsregim, 12 under Vitryssland och 50+ under Rysslands destabiliseringsregim</li>
+        <li>Tillgångsfrysar, reseförbud och nekande av finansiella och tekniska tjänster</li>
+        <li>Listade aktörer inkluderar: Social Design Agency, Tigerweb, John Mark Dougan</li>
+      </ul>
+    </div>
+    <div class="deterrence-block" data-icon="⚖️">
+      <span class="det-tag">Instrument 2</span>
+      <div class="det-title">Brottsbekämpning</div>
+      <ul class="det-list">
+        <li>Kopplar informationsoperationer till straffbara handlingar — bedrägeri, olaglig finansiering, it-brott</li>
+        <li>Operation SIMCARTEL (2025): 7 gripna, 49 miljoner fejkkonton avvecklade</li>
+        <li>Europol-insats mot det pro-ryska DDoS-nätverket NoName057(16)</li>
+        <li>Europols Internet Referral Unit: samordnade åtgärdsdagar mot extremistinnehåll online</li>
+      </ul>
+    </div>
+    <div class="deterrence-block" data-icon="📋">
+      <span class="det-tag">Instrument 3</span>
+      <div class="det-title">Digital reglering (DSA)</div>
+      <ul class="det-list">
+        <li>Minskar synligheten, spridningsförmågan och livslängden hos påverkansinfrastruktur på plattformar</li>
+        <li>Kontoborttagning, begränsad spridning, demonetisering</li>
+        <li>TikTok avbröt 13 000 oautentiska konton i Moldavien (september 2025)</li>
+        <li>Plattformar som inte följer DSA riskerar kännbara böter</li>
+      </ul>
+    </div>
+    <div class="deterrence-block" data-icon="🛡️">
+      <span class="det-tag">Instrument 4</span>
+      <div class="det-title">Motståndskraft & transparens</div>
+      <ul class="det-list">
+        <li>Offentlig exponering skapar ryktestryck och höjer de politiska kostnaderna</li>
+        <li>Kan avskräcka annonsörer och affärspartner från att indirekt finansiera påverkansoperationer</li>
+        <li>Mediakunnighet och utbildning minskar genomslagskraften för manipulationskampanjer</li>
+        <li>EUvsDisinfo: löpande exponering och tillbakavisning av ryska narrativ</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5px;background:var(--border);">
+    <div style="background:var(--navy);padding:2.5rem;">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--accent2);margin-bottom:1rem;">Avbryt kedjan steg för steg</div>
+      <p style="color:var(--text-dim);font-size:0.95rem;font-weight:300;max-width:800px;">Spelplanen bygger på "kill chain"-logiken — att bryta ned fientliga operationer i avgränsade faser och identifiera var ingripanden ger störst effekt. FIMI-operationer kartläggs från planering och finansiering till produktion och spridning. Målet: bryta den operativa kedjan, försvåra skalning och göra det olönsamt att använda informationsmanipulation som strategiskt verktyg.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion-section">
+  <div class="section-label" style="justify-content:center;">Slutsats // EEAS 4th FIMI Report · Mars 2026</div>
+  <h2 class="section-title" style="font-size:clamp(1.4rem,2.5vw,2rem);">En rent defensiv eller reaktiv hållning räcker inte</h2>
+  <div class="conclusion-quote">
+    "Trots att det varken är realistiskt eller möjligt att helt stoppa hotaktörer från att använda informationsmanipulation kan effekterna och hållbarheten av dessa aktiviteter minskas avsevärt. Genom störning, kostnadsökning och begränsning av operationsutrymmet kan aktörerna tvingas att anpassa sig, omvärdera och ifrågasätta om kampanjerna är väda att fortsätta."
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);max-width:900px;margin:0 auto;">
+    <div style="background:rgba(10,14,26,0.8);padding:2rem;text-align:left;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-dim);margin-bottom:0.5rem;">Prioritet 1</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-bright);">Stärkt datainsamling och informationsutbyte</div>
+    </div>
+    <div style="background:rgba(10,14,26,0.8);padding:2rem;text-align:left;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-dim);margin-bottom:0.5rem;">Prioritet 2</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-bright);">Bättre utnyttjande av befintliga verktyg</div>
+    </div>
+    <div style="background:rgba(10,14,26,0.8);padding:2rem;text-align:left;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-dim);margin-bottom:0.5rem;">Prioritet 3</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-bright);">Motåtgärder integreras i all counter-FIMI-verksamhet</div>
+    </div>
+    <div style="background:rgba(10,14,26,0.8);padding:2rem;text-align:left;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-dim);margin-bottom:0.5rem;">Prioritet 4</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--text-bright);">Stärkt samordning med EU:s medlemsstater</div>
+    </div>
+  </div>
+
+  <div class="source-note">
+    Källa: EEAS — 4th Report on Foreign Information Manipulation and Interference Threats · Mars 2026 ·
+    Visualiserat av <span style="color:var(--accent2);letter-spacing:0.05em;">Svensk OSINT</span> ·
+    Data baserad på EEAS strategisk FIMI-övervakning och öppna källor.
+    Alla citat och siffror hänförliga till originalkällan. Klassificering: ÖPPEN.
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">EEAS FIMI-RAPPORT 2026 // VISUALISERAT AV SVENSK OSINT // KÄLLA: EEAS MARCH 2026</div>
+  <div class="footer-right">SVENSK OSINT · FIMI GALAXY · 10 500 KANALER · 540 INCIDENTER</div>
+</footer>
+
+<script>
+// Intersection Observer for bar animations
+const bars = document.querySelectorAll('.attr-bar-fill, .plat-fill');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.2 });
+bars.forEach(bar => {
+  bar.style.animationPlayState = 'paused';
+  observer.observe(bar);
+});
+
+// Smooth scroll for nav
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
